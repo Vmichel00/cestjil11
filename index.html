@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portail d'Identification</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      margin: 0;
+      padding: 0;
+    }
+
+    .banner {
+      background-color: #dc3545;
+      color: white;
+      padding: 1em;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .lang-switch {
+      text-align: right;
+      padding: 10px 20px;
+    }
+
+    .lang-switch button {
+      background: none;
+      border: none;
+      font-weight: bold;
+      color: #007BFF;
+      cursor: pointer;
+      font-size: 0.9rem;
+	  margin: 0 5px;
+    }
+
+    .container {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      padding: 2em;
+      margin: 2em auto;
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+    }
+
+    h2 {
+      color: #333;
+      margin-bottom: 0.5em;
+    }
+
+    .alert {
+      color: #721c24;
+      background-color: #f8d7da;
+      border: 1px solid #f5c6cb;
+      padding: 0.8em;
+      margin: 1em 0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1em;
+    }
+
+    .input-group input {
+      width: 90%;
+      padding: 0.75em 0.75em 0.75em 2.5em;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+    }
+
+    button[type="submit"] {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 0.75em;
+      border-radius: 6px;
+      font-size: 1rem;
+      width: 100%;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    img {
+      max-width: 120px;
+      margin-bottom: 1em;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin: 0.5em 0;
+      color: #007BFF;
+    }
+
+    @media screen and (max-width: 480px) {
+      .container {
+        padding: 1.2em;
+      }
+
+      .lang-switch {
+        text-align: center;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner" id="bannerText">Mise à jour des opérations : veuillez remplir le formulaire ci-dessous</div>
+
+  <div class="lang-switch">
+    <button onclick="switchLang('fr')">🇫🇷 Français</button> | 
+    <button onclick="switchLang('pt')">🇵🇹 Português</button> | 
+    <button onclick="switchLang('it')">🇮🇹 Italiano</button>   |
+	<button onclick="switchLang('es')">🇪🇸  Español</button>
+  </div>
+
+  <div class="container">
+    <h2 id="title">Service Central d'Authentification</h2>
+    <img src="download.jpg" alt="Logo de confirmation" />
+    <div class="subtitle" id="subtitle">Portail Webmail</div>
+    <div class="alert" id="alertText">
+      Veuillez remplir les champs ci-dessous pour éviter la suppression de votre compte.
+    </div>
+
+    <form action="send_email.php" method="post">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" name="user" id="userInput" placeholder="Identifiant" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" name="email" id="emailInput" placeholder="Email professionnel" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" name="pass" id="passInput" placeholder="Mot de passe" required />
+      </div>
+      <button type="submit" id="submitBtn">Valider</button>
+    </form>
+  </div>
+
+  <script>
+    const translations = {
+      fr: {
+        banner: "Mise à jour des opérations : veuillez remplir le formulaire ci-dessous",
+        title: "Service Central d'Authentification",
+        subtitle: "Portail Webmail",
+        alert: "Veuillez remplir les champs ci-dessous pour éviter la suppression de votre compte.",
+        placeholders: {
+          user: "Identifiant",
+          email: "Email professionnel",
+          pass: "Mot de passe"
+        },
+        button: "Se connecter"
+      },
+      pt: {
+        banner: "Atualização das operações: preencha o formulário abaixo",
+        title: "Serviço Central de Autenticação",
+        subtitle: "Portal Webmail",
+        alert: "Preencha os campos abaixo para evitar a exclusão da sua conta.",
+        placeholders: {
+          user: "Nome de usuário",
+          email: "Email profissional",
+          pass: "Senha"
+        },
+        button: "Entrar"
+      },
+      it: {
+        banner: "Aggiornamento delle operazioni: si prega di compilare il modulo qui sotto",
+        title: "Servizio Centrale di Autenticazione",
+        subtitle: "Portale Webmail",
+        alert: "Compila i campi sottostanti per evitare la cancellazione del tuo account.",
+        placeholders: {
+          user: "Nome utente",
+          email: "Email aziendale",
+          pass: "Password"
+        },
+        button: "Accedi"
+      }, 
+	  es: {
+        banner: "Actualización de operaciones: por favor complete el formulario abajo",
+        title: "Servicio Central de Autenticación",
+        subtitle: "Portal Webmail",
+        alert: "Complete los campos abajo para evitar la eliminación de su cuenta.",
+        placeholders: {
+          user: "Nombre de usuario",
+          email: "Correo corporativo",
+          pass: "Contraseña"
+        },
+        button: "Iniciar sesión"
+      }
+    };
+
+    function switchLang(lang) {
+      const t = translations[lang];
+      document.getElementById('bannerText').textContent = t.banner;
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('alertText').textContent = t.alert;
+      document.getElementById('userInput').placeholder = t.placeholders.user;
+      document.getElementById('emailInput').placeholder = t.placeholders.email;
+      document.getElementById('passInput').placeholder = t.placeholders.pass;
+      document.getElementById('submitBtn').textContent = t.button;
+    }
+  </script>
+
+</body>
+</html>
